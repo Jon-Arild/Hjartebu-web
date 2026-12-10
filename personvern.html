@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personvern — Hjartebu</title>
+  <meta name="description" content="Slik behandler Hjartebu personopplysninger på hjartebu.no og på ventelisten." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brown: #2C1A0E;
+      --orange: #C4622D;
+      --cream: #F5EFE6;
+      --text-muted: #7A6555;
+      --white: #FDFAF6;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--brown); line-height: 1.7; }
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem; border-bottom: 1px solid rgba(44,26,14,0.08);
+    }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+    .logo em { color: var(--orange); font-style: italic; }
+    .back { font-size: 0.85rem; color: var(--brown); opacity: 0.7; text-decoration: none; }
+    .back:hover { opacity: 1; }
+    main { max-width: 720px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+    h1 { font-family: 'Playfair Display', serif; font-size: 2.6rem; line-height: 1.2; margin-bottom: 0.5rem; }
+    .updated { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2.5rem; }
+    h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin: 2.5rem 0 0.75rem; }
+    p, li { font-size: 1rem; margin-bottom: 0.75rem; }
+    ul { padding-left: 1.3rem; }
+    a { color: var(--orange); }
+    footer { background: var(--brown); color: rgba(255,255,255,0.5); font-size: 0.8rem; text-align: center; padding: 2rem; }
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">Hjarte<em>bu</em></a>
+  <a class="back" href="/">← Tilbake til forsiden</a>
+</nav>
+
+<main>
+  <h1>Personvernerklæring</h1>
+  <p class="updated">Sist oppdatert: 10. desember 2026</p>
+
+  <p>Denne erklæringen forklarer hvordan Hjartebu behandler personopplysninger når du besøker hjartebu.no og når du melder deg på ventelisten.</p>
+
+  <h2>Hvem er ansvarlig</h2>
+  <!-- TODO før publisering: fyll inn navn/foretak, org.nr. og e-postadresse -->
+  <p>Behandlingsansvarlig er [NAVN / FORETAK, ORG.NR.]. Du kan kontakte oss om personvern på <a href="mailto:[E-POST]">[E-POST]</a>.</p>
+
+  <h2>Hva vi samler inn</h2>
+  <p>Når du melder deg på ventelisten, lagrer vi:</p>
+  <ul>
+    <li>e-postadressen din</li>
+    <li>navnet ditt, hvis du oppgir det (valgfritt)</li>
+    <li>tidspunktet du meldte deg på</li>
+  </ul>
+  <p>Vi bruker ikke analyseverktøy, sporing eller informasjonskapsler (cookies) på hjartebu.no.</p>
+
+  <h2>Hvorfor vi bruker opplysningene</h2>
+  <p>Vi bruker opplysningene bare til å gi deg beskjed når Hjartebu åpner for beta-brukere, og til å sende deg informasjon om tidlig tilgang. Vi selger eller deler ikke opplysningene med andre for markedsføring.</p>
+  <p>Grunnlaget for behandlingen er ditt samtykke (personvernforordningen artikkel 6 nr. 1 bokstav a), som du gir ved å melde deg på. Du kan når som helst trekke samtykket tilbake.</p>
+
+  <h2>Hvor lenge vi lagrer dem</h2>
+  <p>Vi lagrer opplysningene til du melder deg av, eller til ventelisten ikke lenger trengs. Da sletter vi dem.</p>
+
+  <h2>Hvem som behandler opplysningene for oss</h2>
+  <p>Vi bruker disse leverandørene, som behandler opplysninger på våre vegne:</p>
+  <ul>
+    <li><strong>Supabase</strong> lagrer ventelisten i en database.</li>
+    <li><strong>Vercel</strong> drifter nettsiden. Som alle nettsider mottar Vercel IP-adressen din og tekniske data om nettleseren når du besøker siden.</li>
+    <li><strong>Google Fonts</strong> leverer skrifttypene på siden. Nettleseren din henter dem fra Googles servere, og Google mottar da IP-adressen din.</li>
+  </ul>
+  <p>Noen av disse leverandørene kan behandle opplysninger utenfor EØS. Overføringen skjer i så fall med grunnlag i EUs standardavtaler (Standard Contractual Clauses) eller EU–US Data Privacy Framework.</p>
+
+  <h2>Dine rettigheter</h2>
+  <p>Du har rett til å be om innsyn i, retting av og sletting av opplysningene om deg, og til å trekke tilbake samtykket. Send en e-post til <a href="mailto:[E-POST]">[E-POST]</a>, så svarer vi innen 30 dager.</p>
+  <p>Hvis du mener vi behandler opplysningene dine i strid med regelverket, kan du klage til <a href="https://www.datatilsynet.no/" target="_blank" rel="noopener">Datatilsynet</a>.</p>
+</main>
+
+<footer>
+  <p>© 2026 Hjartebu</p>
+</footer>
+
+</body>
+</html>
