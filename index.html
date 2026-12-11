@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hjartebu — Din digitale hyttefølgesvenn</title>
-  <meta name="description" content="Hjartebu er hytteappen for familier som deler hytte: booking, sjekklister, bruksguider og styring av varmepumpen, samlet på ett sted." />
+  <title>Hjartebu — Leve godt på fjellet</title>
+  <meta name="description" content="Hjartebu handler om hyttelivet i fjellheimen: råd og guider gjennom året, et håndplukket utvalg til hytta og en app for familier som deler hytte." />
   <link rel="canonical" href="https://www.hjartebu.no/" />
   <meta name="theme-color" content="#2C1A0E" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="nb_NO" />
   <meta property="og:site_name" content="Hjartebu" />
-  <meta property="og:title" content="Hjartebu — Din digitale hyttefølgesvenn" />
-  <meta property="og:description" content="Booking, sjekklister, bruksguider og varmepumpestyring for familier som deler hytte. Meld deg på ventelisten." />
+  <meta property="og:title" content="Hjartebu — Leve godt på fjellet" />
+  <meta property="og:description" content="Hyttelivet i fjellheimen: guider gjennom året, utvalgte ting til hytta og en app for hele familien." />
   <meta property="og:url" content="https://www.hjartebu.no/" />
   <meta property="og:image" content="https://www.hjartebu.no/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -116,17 +116,21 @@
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding-top: 80px;
-    }
-    .hero-left {
-      background: var(--brown);
+      position: relative;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 6rem 5rem;
+      align-items: center;
+      padding: 8rem 5rem 16rem;
+      background: linear-gradient(180deg, #1E120A 0%, var(--brown) 55%, var(--brown-mid) 100%);
     }
+    .hero-text { position: relative; z-index: 2; max-width: 640px; }
+    .hero-sun {
+      position: absolute; z-index: 0; right: 16%; top: 22%;
+      width: 160px; height: 160px; border-radius: 50%;
+      background: radial-gradient(circle, var(--orange-light) 0%, var(--orange) 60%, rgba(196,98,45,0) 72%);
+      opacity: 0.85;
+    }
+    .hero-mountains { position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; width: 100%; height: 45vh; min-height: 260px; }
     .hero-eyebrow {
       font-size: 0.75rem;
       font-weight: 500;
@@ -150,7 +154,7 @@
       font-size: 1rem;
       line-height: 1.7;
       color: rgba(253,250,246,0.65);
-      max-width: 380px;
+      max-width: 520px;
       margin-bottom: 2.8rem;
     }
     .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -178,137 +182,6 @@
       transition: border-color 0.2s;
     }
     .btn-secondary:hover { border-color: rgba(253,250,246,0.7); }
-
-    .hero-right {
-      background: var(--cream-dark);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Phone mockup */
-    .phone-wrap {
-      position: relative;
-      z-index: 2;
-      animation: float 4s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    .phone {
-      width: 280px;
-      background: var(--brown);
-      border-radius: 36px;
-      padding: 14px;
-      box-shadow: 0 40px 80px rgba(44,26,14,0.35), 0 0 0 1px rgba(255,255,255,0.08);
-    }
-    .phone-screen {
-      background: var(--cream);
-      border-radius: 26px;
-      overflow: hidden;
-    }
-    .phone-header {
-      background: var(--brown);
-      padding: 14px 16px 10px;
-    }
-    .phone-logo {
-      font-family: 'Playfair Display', serif;
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 700;
-    }
-    .phone-logo em { color: var(--orange); font-style: italic; }
-    .phone-date { color: rgba(255,255,255,0.45); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 2px; }
-    .phone-body { padding: 14px; }
-    .phone-section-title { font-size: 1rem; font-weight: 600; color: var(--brown); margin-bottom: 10px; }
-    .phone-card {
-      background: var(--white);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      border-left: 3px solid var(--orange);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .phone-card.green { border-left-color: #4A7C59; }
-    .phone-card.blue  { border-left-color: #4A6FA5; }
-    .phone-card.olive { border-left-color: #7A8C3E; }
-    .phone-card-icon { font-size: 1rem; }
-    .phone-card-text { }
-    .phone-card-label { font-size: 0.65rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
-    .phone-card-value { font-size: 0.78rem; font-weight: 500; color: var(--brown); }
-    .phone-nav {
-      background: var(--white);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px;
-      border-top: 1px solid var(--cream-dark);
-      margin-top: 4px;
-    }
-    .phone-nav-item { text-align: center; font-size: 0.5rem; color: var(--text-muted); }
-    .phone-nav-item.active { color: var(--orange); }
-    .phone-nav-item .icon { font-size: 1rem; display: block; }
-
-    /* Floating badge */
-    .hero-badge {
-      position: absolute;
-      bottom: 15%;
-      left: 8%;
-      background: var(--white);
-      border-radius: 12px;
-      padding: 12px 16px;
-      box-shadow: 0 8px 30px rgba(44,26,14,0.15);
-      animation: float 4s ease-in-out infinite;
-      animation-delay: 1s;
-    }
-    .hero-badge-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); }
-    .hero-badge-value { font-size: 1rem; font-weight: 700; color: var(--brown); margin-top: 2px; }
-
-    .hero-badge2 {
-      position: absolute;
-      top: 20%;
-      right: 6%;
-      background: var(--green);
-      border-radius: 12px;
-      padding: 10px 14px;
-      box-shadow: 0 8px 30px rgba(44,26,14,0.2);
-      animation: float 4s ease-in-out infinite;
-      animation-delay: 2s;
-    }
-    .hero-badge2-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
-    .hero-badge2-value { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-top: 2px; }
-
-    /* ── STATS ── */
-    .stats {
-      background: var(--cream);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-bottom: 1px solid var(--cream-dark);
-    }
-    .stat {
-      padding: 3rem 2rem;
-      text-align: center;
-      border-right: 1px solid var(--cream-dark);
-    }
-    .stat:last-child { border-right: none; }
-    .stat-number {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.8rem;
-      color: var(--orange);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-    .stat-label {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
 
     /* ── FEATURES ── */
     .features {
@@ -425,134 +298,31 @@
     .booking-date { font-size: 0.6rem; color: var(--text-muted); }
     .booking-days { font-size: 0.65rem; font-weight: 700; color: var(--orange); }
 
-    /* ── SCREENSHOTS ── */
-    .screenshots {
-      padding: 8rem 4rem;
-      background: var(--white);
-      text-align: center;
+    /* ── PILLARS ── */
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem;
+      padding: 5rem; background: var(--white); border-bottom: 1px solid var(--cream-dark);
     }
-    .screenshots .section-eyebrow { text-align: center; }
-    .screenshots .section-title { text-align: center; margin: 0 auto 1rem; }
-    .screenshots .section-desc { text-align: center; margin: 0 auto 4rem; }
-    .screens-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    .screen-card {
-      background: var(--cream);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(44,26,14,0.08);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .screen-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(44,26,14,0.15); }
-    .screen-preview {
-      background: var(--brown);
-      padding: 20px 16px 0;
-      display: flex;
-      justify-content: center;
-    }
-    .screen-inner {
-      width: 100%;
-      background: var(--cream);
-      border-radius: 12px 12px 0 0;
-      overflow: hidden;
-      min-height: 220px;
-    }
-    .screen-inner-header {
-      background: var(--brown);
-      padding: 10px 12px 8px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .screen-inner-logo { font-family: 'Playfair Display', serif; color: var(--white); font-size: 0.75rem; font-weight: 700; }
-    .screen-inner-logo em { color: var(--orange); font-style: italic; }
-    .screen-inner-body { padding: 12px; }
-    .screen-inner-title { font-size: 0.85rem; font-weight: 600; color: var(--brown); margin-bottom: 10px; }
+    .pillar { text-decoration: none; color: var(--brown); display: block; }
+    .pillar-num { font-family: 'Playfair Display', serif; font-style: italic; color: var(--orange); font-size: 1.1rem; margin-bottom: 0.6rem; }
+    .pillar strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .pillar span { font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; }
+    .pillar-link { display: block; margin-top: 0.9rem; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
 
-    /* Calendar mini */
-    .mini-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-bottom: 8px; }
-    .mini-day { aspect-ratio: 1; border-radius: 4px; font-size: 0.45rem; display: flex; align-items: center; justify-content: center; color: var(--brown); }
-    .mini-day.ob { background: rgba(196,98,45,0.25); }
-    .mini-day.gb { background: rgba(74,124,89,0.25); }
-    .mini-day.bb { background: rgba(74,111,165,0.25); }
-    .mini-day.td { border: 1.5px solid var(--orange); }
-
-    /* Smart mini */
-    .smart-temp-display {
-      background: var(--brown);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 8px;
-      color: var(--white);
-    }
-    .smart-temp-big { font-family: 'Playfair Display', serif; font-size: 2rem; }
-    .smart-temp-sub { font-size: 0.55rem; color: rgba(255,255,255,0.5); }
-    .smart-control {
-      background: var(--white);
-      border-radius: 10px;
-      padding: 10px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .smart-btn {
-      width: 26px; height: 26px;
-      background: var(--cream);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--brown);
-    }
-    .smart-temp-num { font-size: 1.1rem; font-weight: 700; color: var(--brown); }
-
-    /* Checklist mini */
-    .checklist-item { display: flex; align-items: center; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--cream-dark); font-size: 0.65rem; color: var(--brown); }
-    .check { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid var(--cream-dark); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; }
-    .check.done { background: #4A7C59; border-color: #4A7C59; color: white; }
-
-    .screen-caption { padding: 1.5rem; }
-    .screen-caption h3 { font-size: 1rem; font-weight: 600; color: var(--brown); margin-bottom: 4px; }
-    .screen-caption p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-
-    /* ── SMART SECTION ── */
-    .smart-section {
-      background: var(--green);
-      padding: 7rem 4rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-    .smart-text .section-title { color: var(--white); }
-    .smart-text .section-eyebrow { color: rgba(255,255,255,0.5); }
-    .smart-text .section-desc { color: rgba(255,255,255,0.65); }
-    .smart-chips { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .smart-chip {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: var(--white);
-      padding: 0.5rem 1rem;
-      border-radius: 100px;
-      font-size: 0.8rem;
-    }
-    .smart-visual {
-      display: flex; justify-content: center;
-    }
-    .smart-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 20px;
-      padding: 2rem;
-      width: 280px;
-    }
-    .smart-card-temp { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--white); line-height: 1; }
-    .smart-card-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1.5rem; }
-    .smart-card-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-top: 1px solid rgba(255,255,255,0.1); }
-    .smart-card-row-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
-    .smart-card-row-value { font-size: 0.85rem; font-weight: 600; color: var(--white); }
-    .status-on { color: #6FCF97 !important; }
+    /* ── HYTTELIVET ── */
+    .seasons { padding: 7rem 5rem; background: var(--white); }
+    .seasons-head { max-width: 1100px; margin: 0 auto 3.5rem; }
+    .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
+    .season-card { border-radius: 8px; overflow: hidden; background: var(--cream); display: flex; flex-direction: column; }
+    .season-top { height: 130px; display: flex; align-items: flex-end; padding: 1rem 1.4rem; color: var(--white); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; }
+    .season-top.vinter { background: linear-gradient(160deg, #5B7184, #2E3D4A); }
+    .season-top.pask   { background: linear-gradient(160deg, #E2B04A, #C4622D); }
+    .season-top.sommer { background: linear-gradient(160deg, #6F9A6A, var(--green)); }
+    .season-top.host   { background: linear-gradient(160deg, #B5652C, #5A2E14); }
+    .season-body { padding: 1.4rem; }
+    .season-body strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .season-body span { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+    .season-tag { display: block; margin-top: 1rem; font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
 
     /* ── CTA ── */
     .cta {
@@ -602,17 +372,21 @@
       .nav-links .btn-nav { text-align: center; margin-top: 0.75rem; }
       .shop { padding: 5rem 2rem; }
       .shop-grid { grid-template-columns: 1fr 1fr; }
-      .hero, .features, .smart-section { grid-template-columns: 1fr; }
-      .hero-left { padding: 4rem 2rem; }
-      .hero-right { min-height: 50vh; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .screens-grid { grid-template-columns: 1fr; }
-      footer { grid-template-columns: 1fr 1fr; }
-      .smart-section { padding: 4rem 2rem; }
+      .features { grid-template-columns: 1fr; }
+      .features-left { padding: 5rem 2rem; }
+      .hero { padding: 7rem 2rem 12rem; align-items: flex-start; }
+      .hero-sun { width: 80px; height: 80px; right: 12%; top: auto; bottom: 21vh; }
+      .hero-mountains { height: 34vh; }
+      .pillars { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2.5rem; }
+      .seasons { padding: 5rem 2rem; }
+      .season-grid { grid-template-columns: 1fr 1fr; }
+      .cta { padding: 5rem 2rem; }
+      footer { grid-template-columns: 1fr 1fr; padding: 3rem 2rem; }
+      .footer-bottom { padding: 1.5rem 2rem; flex-direction: column; gap: 0.4rem; }
     }
 
     @media (max-width: 600px) {
-      .shop-grid { grid-template-columns: 1fr; }
+      .shop-grid, .season-grid { grid-template-columns: 1fr; }
     }
 
     /* ── SIGNUP FORM ── */
@@ -675,101 +449,138 @@
     <span></span><span></span><span></span>
   </button>
   <ul class="nav-links" id="navLinks">
+    <li><a href="#hyttelivet">Hyttelivet</a></li>
+    <li><a href="#butikk">Butikken</a></li>
     <li><a href="#appen">Appen</a></li>
-    <li><a href="#smart">Smart Hytte</a></li>
-    <li><a href="#butikk">Butikk</a></li>
-    <li><a href="#kom-i-gang">Beta</a></li>
-    <li><a href="#kom-i-gang" class="btn-nav">Kom i gang</a></li>
+    <li><a href="#nyhetsbrev" class="btn-nav">Brev fra fjellet</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-left">
-    <p class="hero-eyebrow">Din digitale hyttefølgesvenn</p>
-    <h1 class="hero-title">Hvor freden<br><em>senker seg</em></h1>
-    <p class="hero-desc">Hjartebu samler alt du trenger for hyttelivet på ett sted — smarte verktøy for booking, sjekklister og instruksjoner, kombinert med et selektert utvalg av det ypperste for hytta.</p>
+  <div class="hero-text">
+    <p class="hero-eyebrow">Hyttelivet i fjellheimen</p>
+    <h1 class="hero-title">Leve godt<br><em>på fjellet</em></h1>
+    <p class="hero-desc">Hjartebu handler om de gode dagene på hytta: stillheten, turene, maten og varmen fra ovnen. Her finner du råd gjennom året, et håndplukket utvalg til hytta og en app som holder orden for hele familien.</p>
     <div class="hero-ctas">
-      <a href="#kom-i-gang" class="btn-primary">Bli beta-bruker</a>
-      <a href="#appen" class="btn-secondary">Se appen</a>
+      <a href="#hyttelivet" class="btn-primary">Utforsk hyttelivet</a>
+      <a href="#nyhetsbrev" class="btn-secondary">Få Brev fra fjellet</a>
     </div>
   </div>
-  <div class="hero-right">
-    <!-- Phone mockup -->
-    <div class="phone-wrap">
-      <div class="phone">
-        <div class="phone-screen">
-          <div class="phone-header">
-            <div class="phone-logo">Hjarte<em>bu</em></div>
-            <div class="phone-date">Onsdag 6. mai</div>
-          </div>
-          <div class="phone-body">
-            <div class="phone-section-title">Oversikt</div>
-            <div class="phone-card">
-              <div class="phone-card-icon">📅</div>
-              <div class="phone-card-text">
-                <div class="phone-card-label">Neste booking</div>
-                <div class="phone-card-value">Ma&Pa — 21. mai</div>
-              </div>
-            </div>
-            <div class="phone-card green">
-              <div class="phone-card-icon">✅</div>
-              <div class="phone-card-text">
-                <div class="phone-card-label">Sjekkliste</div>
-                <div class="phone-card-value">5 av 8 punkter fullført</div>
-              </div>
-            </div>
-            <div class="phone-card blue">
-              <div class="phone-card-icon">🌡️</div>
-              <div class="phone-card-text">
-                <div class="phone-card-label">Temperatur</div>
-                <div class="phone-card-value">Innendørs: 16° · Ute: 8.5°</div>
-              </div>
-            </div>
-            <div class="phone-card olive">
-              <div class="phone-card-icon">🛒</div>
-              <div class="phone-card-text">
-                <div class="phone-card-label">Handleliste</div>
-                <div class="phone-card-value">3 varer mangler</div>
-              </div>
-            </div>
-          </div>
-          <div class="phone-nav">
-            <div class="phone-nav-item active"><span class="icon">📅</span>Kalender</div>
-            <div class="phone-nav-item"><span class="icon">✅</span>Sjekk</div>
-            <div class="phone-nav-item"><span class="icon">📖</span>Guider</div>
-            <div class="phone-nav-item"><span class="icon">🛒</span>Mangler</div>
-            <div class="phone-nav-item"><span class="icon">🏠</span>Smart</div>
-          </div>
-        </div>
+  <div class="hero-sun" aria-hidden="true"></div>
+  <svg class="hero-mountains" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 260 L180 150 L300 220 L470 90 L640 230 L780 140 L960 250 L1130 120 L1290 210 L1440 160 L1440 400 L0 400 Z" fill="#4A3020" opacity="0.55"/>
+    <path d="M470 90 L500 115 L488 112 L478 120 L466 112 L452 118 L437 115 Z M1130 120 L1165 140 L1152 138 L1140 146 L1128 138 L1115 143 L1104 140 Z" fill="#F5EFE6" opacity="0.5"/>
+    <path d="M0 320 L140 230 L260 290 L420 190 L600 300 L760 220 L900 300 L1080 210 L1260 290 L1440 240 L1440 400 L0 400 Z" fill="#2D4A3E"/>
+    <path d="M0 370 L200 320 L420 360 L640 310 L880 365 L1100 325 L1300 360 L1440 335 L1440 400 L0 400 Z" fill="#FDFAF6"/>
+  </svg>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars">
+  <a class="pillar fade-in" href="#hyttelivet">
+    <div class="pillar-num">I.</div>
+    <strong>Hyttelivet</strong>
+    <span>Råd og guider gjennom året, fra vinterklargjøring til høstfjellet.</span>
+    <div class="pillar-link">Utforsk →</div>
+  </a>
+  <a class="pillar fade-in" href="#butikk">
+    <div class="pillar-num">II.</div>
+    <strong>Butikken</strong>
+    <span>Interiør med fjellpreg og praktiske ting som gjør hyttelivet enklere.</span>
+    <div class="pillar-link">Se utvalget →</div>
+  </a>
+  <a class="pillar fade-in" href="#appen">
+    <div class="pillar-num">III.</div>
+    <strong>Appen</strong>
+    <span>Booking, sjekklister og bruksguider for familier som deler hytte.</span>
+    <div class="pillar-link">Les om appen →</div>
+  </a>
+</section>
+
+<!-- HYTTELIVET -->
+<section class="seasons" id="hyttelivet">
+  <div class="seasons-head fade-in">
+    <p class="section-eyebrow">Hyttelivet</p>
+    <h2 class="section-title">Gjennom året<br><em style="font-style:italic;color:var(--orange)">på fjellet</em></h2>
+    <p class="section-desc">Hver årstid har sine gleder og sine gjøremål. Vi samler råd og erfaringer som gjør det enklere å leve godt på hytta, hele året.</p>
+  </div>
+  <div class="season-grid fade-in">
+    <div class="season-card">
+      <div class="season-top vinter">Vinter</div>
+      <div class="season-body">
+        <strong>Gjør hytta klar for vinteren</strong>
+        <span>Frostsikring, vann og strøm, og hva du bør sjekke før du stenger for sesongen.</span>
+        <div class="season-tag">Guide kommer</div>
       </div>
     </div>
-    <!-- Badges -->
-    <div class="hero-badge">
-      <div class="hero-badge-label">Neste booking</div>
-      <div class="hero-badge-value">Familien Madelen</div>
+    <div class="season-card">
+      <div class="season-top pask">Påske</div>
+      <div class="season-body">
+        <strong>Påskefjellet</strong>
+        <span>Turplanlegging, skiføre og maten som hører påsken til.</span>
+        <div class="season-tag">Guide kommer</div>
+      </div>
     </div>
-    <div class="hero-badge2">
-      <div class="hero-badge2-label">Innendørs</div>
-      <div class="hero-badge2-value">16.0°C 🌡️</div>
+    <div class="season-card">
+      <div class="season-top sommer">Sommer</div>
+      <div class="season-body">
+        <strong>Sommer på fjellet</strong>
+        <span>Fisketurer, seterliv og hyttearbeid i de lyse kveldene.</span>
+        <div class="season-tag">Guide kommer</div>
+      </div>
+    </div>
+    <div class="season-card">
+      <div class="season-top host">Høst</div>
+      <div class="season-body">
+        <strong>Høstfjellet</strong>
+        <span>Bær og sopp, ved til vinteren og den første kvelden foran ovnen.</span>
+        <div class="season-tag">Guide kommer</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats fade-in">
-  <div class="stat"><div class="stat-number">6</div><div class="stat-label">Moduler i appen</div></div>
-  <div class="stat"><div class="stat-number">∞</div><div class="stat-label">Familiemedlemmer</div></div>
-  <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Norsk og lokalt</div></div>
-  <div class="stat"><div class="stat-number">Beta</div><div class="stat-label">Gratis å starte</div></div>
-</div>
+<!-- BUTIKK -->
+<section class="shop" id="butikk">
+  <p class="section-eyebrow fade-in">Hjartebu-utvalget</p>
+  <h2 class="section-title fade-in">Det ypperste for hytta<br><em style="font-style:italic;color:var(--orange)">kommer snart</em></h2>
+  <p class="section-desc fade-in">Vi setter sammen et lite, håndplukket utvalg til hytta: smarte og praktiske ting som gjør hyttelivet enklere, og interiør og design med fjellpreg. Bare det vi selv ville hatt på hytta.</p>
+  <div class="shop-grid fade-in">
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">📡</div>
+      <strong>Smart hytte</strong>
+      <span>Varmeovner, sensorer og låser som du styrer fra Hjartebu-appen.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🔥</div>
+      <strong>Ved og varme</strong>
+      <span>Utstyr til vedovn og peis, og det som holder hytta lun når du kommer fram.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🕯️</div>
+      <strong>Interiør med fjellpreg</strong>
+      <span>Lys, tepper og designklassikere som passer hytta og fjellet.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🐑</div>
+      <strong>Ull og saueskinn</strong>
+      <span>Pledd, skinn og tekstiler som tåler hyttelivet år etter år.</span>
+    </div>
+  </div>
+  <a href="#nyhetsbrev" class="btn-primary fade-in">Få beskjed når butikken åpner</a>
+</section>
 
 <!-- FEATURES -->
 <section class="features" id="appen">
   <div class="features-left fade-in">
-    <p class="section-eyebrow">Hytteappen</p>
-    <h2 class="section-title">Alt du trenger,<br>samlet på ett sted</h2>
-    <p class="section-desc">Fra booking til badestamp — Hjartebu-appen holder styr på alt som skjer på hytta, for hele storfamilien.</p>
+    <p class="section-eyebrow">Appen</p>
+    <h2 class="section-title">Én hytte,<br>hele familien</h2>
+    <p class="section-desc">Deler dere hytte? Hjartebu-appen holder orden på hvem som er der når, hva som må gjøres og hva som mangler, så tiden på hytta går til det som betyr noe.</p>
     <ul class="feature-list">
       <li class="feature-item">
         <div class="feature-icon">📅</div>
@@ -782,24 +593,25 @@
         <div class="feature-icon">✅</div>
         <div class="feature-text">
           <strong>Smarte sjekklister</strong>
-          <span>Før avreise, ved ankomst og ved avreise. Aldri igjen glemte oppgaver eller kald badestamp.</span>
+          <span>Før avreise, ved ankomst og når dere drar hjem. Ingen glemte oppgaver.</span>
         </div>
       </li>
       <li class="feature-item">
         <div class="feature-icon">📖</div>
         <div class="feature-text">
           <strong>Bruksguider</strong>
-          <span>Steg-for-steg-instruksjoner for badestamp, utepeis, vedovn og alt annet på hytta.</span>
+          <span>Steg-for-steg-instruksjoner for vedovn, badestamp, vann og alt annet som er greit å vite på hytta.</span>
         </div>
       </li>
       <li class="feature-item">
-        <div class="feature-icon">🏠</div>
+        <div class="feature-icon">🛒</div>
         <div class="feature-text">
-          <strong>Smart hytte — nå live!</strong>
-          <span>Styr varme og se temperatur direkte fra appen. Støtter de fleste varmepumper på markedet.</span>
+          <strong>Handleliste og beholdning</strong>
+          <span>Se hva som finnes på hytta og hva som må kjøpes inn før neste tur.</span>
         </div>
       </li>
     </ul>
+    <div style="margin-top:2.5rem"><a href="https://hytte-app.vercel.app" class="btn-primary" target="_blank" rel="noopener">Prøv appen</a></div>
   </div>
   <div class="features-right">
     <div class="cal-mockup fade-in">
@@ -844,195 +656,11 @@
   </div>
 </section>
 
-<!-- SCREENSHOTS -->
-<section class="screenshots" id="skjermbilder">
-  <p class="section-eyebrow">Fra appen</p>
-  <h2 class="section-title">Se det i praksis</h2>
-  <p class="section-desc">Enkelt, vakkert og norsk. Designet for familien på hytta — ikke for IT-avdelingen.</p>
-  <div class="screens-grid">
-
-    <!-- Kalender -->
-    <div class="screen-card fade-in">
-      <div class="screen-preview">
-        <div class="screen-inner">
-          <div class="screen-inner-header">
-            <div class="screen-inner-logo">Hjarte<em>bu</em></div>
-          </div>
-          <div class="screen-inner-body">
-            <div class="screen-inner-title">Kalender</div>
-            <div class="mini-cal-grid">
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">Ma</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">Ti</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">On</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">To</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">Fr</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">Lø</div>
-              <div class="mini-day" style="font-size:0.45rem;color:var(--text-muted)">Sø</div>
-              <div class="mini-day"></div><div class="mini-day"></div><div class="mini-day"></div><div class="mini-day"></div>
-              <div class="mini-day">1</div><div class="mini-day">2</div><div class="mini-day">3</div>
-              <div class="mini-day">4</div><div class="mini-day">5</div><div class="mini-day td">6</div>
-              <div class="mini-day">7</div><div class="mini-day">8</div><div class="mini-day">9</div><div class="mini-day">10</div>
-              <div class="mini-day">11</div><div class="mini-day">12</div><div class="mini-day">13</div>
-              <div class="mini-day">14</div><div class="mini-day">15</div><div class="mini-day">16</div><div class="mini-day">17</div>
-              <div class="mini-day">18</div><div class="mini-day">19</div><div class="mini-day">20</div>
-              <div class="mini-day ob">21</div><div class="mini-day ob">22</div><div class="mini-day ob">23</div>
-              <div class="mini-day ob">24</div><div class="mini-day ob">25</div><div class="mini-day">26</div><div class="mini-day">27</div>
-            </div>
-            <div class="booking-row" style="margin-bottom:5px">
-              <div><div class="booking-name" style="font-size:0.65rem">Ma&Pa</div><div class="booking-date">21.–25. mai</div></div>
-            </div>
-            <div class="booking-row g">
-              <div><div class="booking-name" style="font-size:0.65rem">Madelen</div><div class="booking-date">22.–26. juni</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="screen-caption">
-        <h3>Familiekalender</h3>
-        <p>Fargekodede bookinger for hele familien. Se hvem som er på hytta og planlegg neste tur.</p>
-      </div>
-    </div>
-
-    <!-- Smart -->
-    <div class="screen-card fade-in">
-      <div class="screen-preview">
-        <div class="screen-inner">
-          <div class="screen-inner-header">
-            <div class="screen-inner-logo">Hjarte<em>bu</em></div>
-          </div>
-          <div class="screen-inner-body">
-            <div class="screen-inner-title">Smart</div>
-            <div class="smart-temp-display">
-              <div style="font-size:0.6rem;color:rgba(255,255,255,0.5);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px">Innendørs</div>
-              <div class="smart-temp-big">16.0°</div>
-              <div class="smart-temp-sub">Ute: 8.5°C</div>
-            </div>
-            <div class="smart-control">
-              <div style="font-size:0.65rem;font-weight:600;color:var(--brown)">Varmepumpe</div>
-              <div style="background:#C4622D;color:white;font-size:0.6rem;padding:3px 8px;border-radius:4px;font-weight:600">PÅ</div>
-            </div>
-            <div style="background:var(--cream-dark);border-radius:10px;padding:10px;margin-top:6px;display:flex;align-items:center;justify-content:space-between">
-              <div class="smart-btn">−</div>
-              <div>
-                <div class="smart-temp-num">14°C</div>
-                <div style="font-size:0.5rem;color:var(--text-muted);text-align:center">ønsket</div>
-              </div>
-              <div class="smart-btn">+</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="screen-caption">
-        <h3>Smart hytte</h3>
-        <p>Styr varmepumpen og se temperaturen hjemmefra. Støtter de fleste varmepumper på markedet.</p>
-      </div>
-    </div>
-
-    <!-- Sjekkliste -->
-    <div class="screen-card fade-in">
-      <div class="screen-preview">
-        <div class="screen-inner">
-          <div class="screen-inner-header">
-            <div class="screen-inner-logo">Hjarte<em>bu</em></div>
-          </div>
-          <div class="screen-inner-body">
-            <div class="screen-inner-title">Sjekkliste</div>
-            <div class="checklist-item"><div class="check done">✓</div>Fyr opp badestamp</div>
-            <div class="checklist-item"><div class="check done">✓</div>Sjekk gassflasker</div>
-            <div class="checklist-item"><div class="check done">✓</div>Varm opp hytta</div>
-            <div class="checklist-item"><div class="check done">✓</div>Handle inn mat</div>
-            <div class="checklist-item"><div class="check done">✓</div>Pakk soveposer</div>
-            <div class="checklist-item"><div class="check"></div>Tøm søppel ved avreise</div>
-            <div class="checklist-item"><div class="check"></div>Slå av varmepumpe</div>
-            <div class="checklist-item" style="border-bottom:none"><div class="check"></div>Lås nøkkelboks</div>
-          </div>
-        </div>
-      </div>
-      <div class="screen-caption">
-        <h3>Smarte sjekklister</h3>
-        <p>Tilpassede lister for ankomst og avreise. Aldri igjen kald badestamp eller glemt nøkkel.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- SMART SECTION -->
-<section class="smart-section" id="smart">
-  <div class="smart-text fade-in">
-    <p class="section-eyebrow">Smart Hytte</p>
-    <h2 class="section-title">Hytta er klar<br>når du ankommer</h2>
-    <p class="section-desc">Hjartebu støtter de fleste varmepumper på markedet — styr varmen og sjekk temperaturen direkte fra appen. Vi er i kontinuerlig utvikling og jobber med å gi deg tilgang til stadig flere funksjoner, slik at alt samles på ett sted.</p>
-    <div class="smart-chips">
-      <div class="smart-chip">🌡️ Live temperatur</div>
-      <div class="smart-chip">🔥 Styr varmepumpen</div>
-      <div class="smart-chip">📱 Alt i én app</div>
-      <div class="smart-chip">📷 Videoovervåkning — kommer</div>
-      <div class="smart-chip">🌡️ Flere enheter — kommer</div>
-    </div>
-  </div>
-  <div class="smart-visual fade-in">
-    <div class="smart-card">
-      <div class="smart-card-label">Innendørs temperatur</div>
-      <div class="smart-card-temp">16.0°</div>
-      <div class="smart-card-row">
-        <div class="smart-card-row-label">Utendørs</div>
-        <div class="smart-card-row-value">8.5°C</div>
-      </div>
-      <div class="smart-card-row">
-        <div class="smart-card-row-label">Varmepumpe</div>
-        <div class="smart-card-row-value status-on">● På</div>
-      </div>
-      <div class="smart-card-row">
-        <div class="smart-card-row-label">Innstilt</div>
-        <div class="smart-card-row-value">14°C</div>
-      </div>
-      <div class="smart-card-row">
-        <div class="smart-card-row-label">Modus</div>
-        <div class="smart-card-row-value">Oppvarming</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BUTIKK -->
-<section class="shop" id="butikk">
-  <p class="section-eyebrow fade-in">Hjartebu-utvalget</p>
-  <h2 class="section-title fade-in">Det ypperste for hytta<br><em style="font-style:italic;color:var(--orange)">kommer snart</em></h2>
-  <p class="section-desc fade-in">Vi setter sammen et lite, håndplukket utvalg til hytta: smarte og praktiske ting som gjør hyttelivet enklere, og interiør og design med fjellpreg. Bare det vi selv ville hatt på hytta.</p>
-  <div class="shop-grid fade-in">
-    <div class="shop-card">
-      <div class="shop-tag">Kommer</div>
-      <div class="shop-icon">📡</div>
-      <strong>Smart hytte</strong>
-      <span>Varmeovner, sensorer og låser som du styrer fra Hjartebu-appen.</span>
-    </div>
-    <div class="shop-card">
-      <div class="shop-tag">Kommer</div>
-      <div class="shop-icon">🔥</div>
-      <strong>Ved og varme</strong>
-      <span>Utstyr til vedovn og peis, og det som holder hytta lun når du kommer fram.</span>
-    </div>
-    <div class="shop-card">
-      <div class="shop-tag">Kommer</div>
-      <div class="shop-icon">🕯️</div>
-      <strong>Interiør med fjellpreg</strong>
-      <span>Lys, tepper og designklassikere som passer hytta og fjellet.</span>
-    </div>
-    <div class="shop-card">
-      <div class="shop-tag">Kommer</div>
-      <div class="shop-icon">🐑</div>
-      <strong>Ull og saueskinn</strong>
-      <span>Pledd, skinn og tekstiler som tåler hyttelivet år etter år.</span>
-    </div>
-  </div>
-  <a href="#kom-i-gang" class="btn-primary fade-in">Få beskjed når butikken åpner</a>
-</section>
-
 <!-- CTA -->
-<section class="cta" id="kom-i-gang">
-  <h2 class="section-title fade-in">Klar for en bedre<br><em style="font-style:italic;color:var(--orange)">hytteopplevelse?</em></h2>
-  <p class="section-desc fade-in">Meld deg på ventelisten og få tidlig tilgang til Hjartebu — helt gratis.</p>
+<section class="cta" id="nyhetsbrev">
+  <p class="section-eyebrow fade-in">Nyhetsbrev</p>
+  <h2 class="section-title fade-in">Brev fra<br><em style="font-style:italic;color:var(--orange)">fjellet</em></h2>
+  <p class="section-desc fade-in">Sesongguider, nytt fra butikken og nyheter om appen. Noen få brev i året, rett i innboksen.</p>
 
   <form class="signup-form fade-in" id="signupForm">
     <div class="form-row">
@@ -1047,41 +675,37 @@
   <div id="signupSuccess" style="display:none;text-align:center">
     <div class="form-success fade-in visible">
       <div class="success-icon">✓</div>
-      <p>Takk! Vi tar kontakt når Hjartebu er klar for deg.</p>
+      <p>Takk! Du får neste brev fra fjellet.</p>
     </div>
   </div>
 
-  <div class="cta-buttons fade-in" style="margin-top:2.5rem">
-    <a href="https://hytte-app.vercel.app" class="btn-secondary" target="_blank" rel="noopener">Gå til appen →</a>
-  </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
   <div class="footer-brand">
     <a class="logo" href="#">Hjarte<em>bu</em></a>
-    <p>Din digitale hyttefølgesvenn. Samler alt du trenger for hyttelivet på ett sted.</p>
+    <p>Leve godt på fjellet. Hyttelivet, utvalgte ting til hytta og en app for hele familien.</p>
   </div>
   <div class="footer-col">
-    <h4>Produkt</h4>
-    <a href="#appen">Appen</a>
-    <a href="#smart">Smart Hytte</a>
+    <h4>Utforsk</h4>
+    <a href="#hyttelivet">Hyttelivet</a>
     <a href="#butikk">Butikken</a>
-    <a href="#kom-i-gang">Beta</a>
+    <a href="#nyhetsbrev">Brev fra fjellet</a>
   </div>
   <div class="footer-col">
-    <h4>Selskap</h4>
-    <a href="/personvern.html">Personvern</a>
-  </div>
-  <div class="footer-col">
-    <h4>Kom i gang</h4>
+    <h4>Appen</h4>
+    <a href="#appen">Om appen</a>
     <a href="https://hytte-app.vercel.app" target="_blank" rel="noopener">Logg inn</a>
-    <a href="#kom-i-gang">Bli beta-bruker</a>
+  </div>
+  <div class="footer-col">
+    <h4>Hjartebu</h4>
+    <a href="/personvern.html">Personvern</a>
   </div>
 </footer>
 <div class="footer-bottom">
   <p>© 2026 Hjartebu. Alle rettigheter forbeholdt.</p>
-  <p>Laget med ❤️ for norske hytteeiere</p>
+  <p>Laget med ❤️ for livet på fjellet</p>
 </div>
 
 <script>
