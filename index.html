@@ -4,7 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hjartebu — Din digitale hyttefølgesvenn</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <meta name="description" content="Hjartebu er hytteappen for familier som deler hytte: booking, sjekklister, bruksguider og styring av varmepumpen, samlet på ett sted." />
+  <link rel="canonical" href="https://www.hjartebu.no/" />
+  <meta name="theme-color" content="#2C1A0E" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="nb_NO" />
+  <meta property="og:site_name" content="Hjartebu" />
+  <meta property="og:title" content="Hjartebu — Din digitale hyttefølgesvenn" />
+  <meta property="og:description" content="Booking, sjekklister, bruksguider og varmepumpestyring for familier som deler hytte. Meld deg på ventelisten." />
+  <meta property="og:url" content="https://www.hjartebu.no/" />
+  <meta property="og:image" content="https://www.hjartebu.no/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     :root {
       --brown:       #2C1A0E;
@@ -67,6 +84,34 @@
       transition: background 0.2s !important;
     }
     .btn-nav:hover { background: var(--orange) !important; }
+    .nav-toggle {
+      display: none;
+      background: none; border: 0; cursor: pointer;
+      width: 44px; height: 44px; margin-right: -10px;
+      flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+    }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--brown); transition: transform 0.25s, opacity 0.25s; }
+    nav.open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    nav.open .nav-toggle span:nth-child(2) { opacity: 0; }
+    nav.open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── BUTIKK ── */
+    .shop { padding: 7rem 5rem; background: var(--cream); text-align: center; }
+    .shop .section-title, .shop .section-desc { margin-left: auto; margin-right: auto; }
+    .shop .section-desc { margin-bottom: 3.5rem; }
+    .shop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 1100px; margin: 0 auto 3rem; }
+    .shop-card {
+      background: var(--white); border: 1px solid rgba(44,26,14,0.08); border-radius: 8px;
+      padding: 2rem 1.5rem; text-align: left; position: relative;
+    }
+    .shop-card .shop-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .shop-card strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .shop-card span { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
+    .shop-tag {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--orange); background: rgba(196,98,45,0.1); padding: 0.25rem 0.6rem; border-radius: 99px;
+    }
 
     /* ── HERO ── */
     .hero {
@@ -544,7 +589,19 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       nav { padding: 1rem 2rem; }
-      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--white); border-bottom: 1px solid rgba(44,26,14,0.08);
+        padding: 0.5rem 2rem 1.5rem;
+      }
+      nav.open .nav-links { display: flex; }
+      .nav-links li a { display: block; padding: 0.9rem 0; }
+      .nav-links .btn-nav { text-align: center; margin-top: 0.75rem; }
+      .shop { padding: 5rem 2rem; }
+      .shop-grid { grid-template-columns: 1fr 1fr; }
       .hero, .features, .smart-section { grid-template-columns: 1fr; }
       .hero-left { padding: 4rem 2rem; }
       .hero-right { min-height: 50vh; }
@@ -552,6 +609,10 @@
       .screens-grid { grid-template-columns: 1fr; }
       footer { grid-template-columns: 1fr 1fr; }
       .smart-section { padding: 4rem 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      .shop-grid { grid-template-columns: 1fr; }
     }
 
     /* ── SIGNUP FORM ── */
@@ -602,15 +663,21 @@
     .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
   </style>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a class="logo" href="#">Hjarte<em>bu</em></a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-label="Meny" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#appen">Appen</a></li>
     <li><a href="#smart">Smart Hytte</a></li>
+    <li><a href="#butikk">Butikk</a></li>
     <li><a href="#kom-i-gang">Beta</a></li>
     <li><a href="#kom-i-gang" class="btn-nav">Kom i gang</a></li>
   </ul>
@@ -928,6 +995,40 @@
   </div>
 </section>
 
+<!-- BUTIKK -->
+<section class="shop" id="butikk">
+  <p class="section-eyebrow fade-in">Hjartebu-utvalget</p>
+  <h2 class="section-title fade-in">Det ypperste for hytta<br><em style="font-style:italic;color:var(--orange)">kommer snart</em></h2>
+  <p class="section-desc fade-in">Vi setter sammen et lite, håndplukket utvalg til hytta: smarte og praktiske ting som gjør hyttelivet enklere, og interiør og design med fjellpreg. Bare det vi selv ville hatt på hytta.</p>
+  <div class="shop-grid fade-in">
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">📡</div>
+      <strong>Smart hytte</strong>
+      <span>Varmeovner, sensorer og låser som du styrer fra Hjartebu-appen.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🔥</div>
+      <strong>Ved og varme</strong>
+      <span>Utstyr til vedovn og peis, og det som holder hytta lun når du kommer fram.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🕯️</div>
+      <strong>Interiør med fjellpreg</strong>
+      <span>Lys, tepper og designklassikere som passer hytta og fjellet.</span>
+    </div>
+    <div class="shop-card">
+      <div class="shop-tag">Kommer</div>
+      <div class="shop-icon">🐑</div>
+      <strong>Ull og saueskinn</strong>
+      <span>Pledd, skinn og tekstiler som tåler hyttelivet år etter år.</span>
+    </div>
+  </div>
+  <a href="#kom-i-gang" class="btn-primary fade-in">Få beskjed når butikken åpner</a>
+</section>
+
 <!-- CTA -->
 <section class="cta" id="kom-i-gang">
   <h2 class="section-title fade-in">Klar for en bedre<br><em style="font-style:italic;color:var(--orange)">hytteopplevelse?</em></h2>
@@ -965,6 +1066,7 @@
     <h4>Produkt</h4>
     <a href="#appen">Appen</a>
     <a href="#smart">Smart Hytte</a>
+    <a href="#butikk">Butikken</a>
     <a href="#kom-i-gang">Beta</a>
   </div>
   <div class="footer-col">
@@ -990,6 +1092,18 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Mobilmeny
+  const nav = document.querySelector('nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
 
   // Venteliste-skjema
   const SUPABASE_URL = "https://xylnjgtvacyfhbwoqaue.supabase.co";
