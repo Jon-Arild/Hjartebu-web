@@ -19,6 +19,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/img/host-1200.webp 1200w, /img/host-2400.webp 2400w" imagesizes="100vw" />
   <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/fonts/fonts.css" />
@@ -120,17 +121,18 @@
       overflow: hidden;
       display: flex;
       align-items: center;
-      padding: 8rem 5rem 16rem;
-      background: linear-gradient(180deg, #1E120A 0%, var(--brown) 55%, var(--brown-mid) 100%);
+      padding: 8rem 5rem 10rem;
+      background: var(--brown);
     }
-    .hero-text { position: relative; z-index: 2; max-width: 640px; }
-    .hero-sun {
-      position: absolute; z-index: 0; right: 16%; top: 22%;
-      width: 160px; height: 160px; border-radius: 50%;
-      background: radial-gradient(circle, var(--orange-light) 0%, var(--orange) 60%, rgba(196,98,45,0) 72%);
-      opacity: 0.85;
+    .hero-text { position: relative; z-index: 2; max-width: 640px; text-shadow: 0 1px 12px rgba(0,0,0,0.35); }
+    .hero .hero-eyebrow { color: var(--orange-light); }
+    .hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-photo img { object-fit: cover; object-position: 60% 50%; }
+    .hero-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(30,18,10,0.92) 0%, rgba(30,18,10,0.78) 40%, rgba(30,18,10,0.15) 75%);
     }
-    .hero-mountains { position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; width: 100%; height: 45vh; min-height: 260px; }
+    .hero-edge { position: absolute; z-index: 1; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; }
     .hero-eyebrow {
       font-size: 0.75rem;
       font-weight: 500;
@@ -315,10 +317,10 @@
     .season-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; max-width: 1100px; margin: 0 auto; }
     .season-card { border-radius: 8px; overflow: hidden; background: var(--cream); display: flex; flex-direction: column; }
     .season-top { height: 130px; display: flex; align-items: flex-end; padding: 1rem 1.4rem; color: var(--white); font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.3rem; }
-    .season-top.vinter { background: linear-gradient(160deg, #5B7184, #2E3D4A); }
+    .season-top.vinter { background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(20,30,40,0.6)), url(/img/vinter-1200.webp) center 60% / cover; }
     .season-top.pask   { background: linear-gradient(160deg, #E2B04A, #C4622D); }
     .season-top.sommer { background: linear-gradient(160deg, #6F9A6A, var(--green)); }
-    .season-top.host   { background: linear-gradient(160deg, #B5652C, #5A2E14); }
+    .season-top.host   { background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(40,20,5,0.6)), url(/img/host-1200.webp) center 55% / cover; }
     .season-body { padding: 1.4rem; }
     .season-body strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 0.4rem; }
     .season-body span { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
@@ -326,7 +328,7 @@
 
     /* ── CTA ── */
     .cta {
-      background: var(--brown);
+      background: linear-gradient(rgba(30,18,10,0.55), rgba(30,18,10,0.78)), url(/img/vinter-2400.webp) center 40% / cover;
       padding: 8rem 4rem;
       text-align: center;
     }
@@ -374,9 +376,9 @@
       .shop-grid { grid-template-columns: 1fr 1fr; }
       .features { grid-template-columns: 1fr; }
       .features-left { padding: 5rem 2rem; }
-      .hero { padding: 7rem 2rem 12rem; align-items: flex-start; }
-      .hero-sun { width: 80px; height: 80px; right: 12%; top: auto; bottom: 21vh; }
-      .hero-mountains { height: 34vh; }
+      .hero { padding: 7rem 2rem 8rem; align-items: flex-end; }
+      .hero-photo::after { background: linear-gradient(180deg, rgba(30,18,10,0.35) 0%, rgba(30,18,10,0.75) 35%, rgba(30,18,10,0.92) 100%); }
+      .hero-edge { height: 40px; }
       .pillars { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 2.5rem; }
       .seasons { padding: 5rem 2rem; }
       .season-grid { grid-template-columns: 1fr 1fr; }
@@ -467,12 +469,12 @@
       <a href="#nyhetsbrev" class="btn-secondary">Få Brev fra fjellet</a>
     </div>
   </div>
-  <div class="hero-sun" aria-hidden="true"></div>
-  <svg class="hero-mountains" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 260 L180 150 L300 220 L470 90 L640 230 L780 140 L960 250 L1130 120 L1290 210 L1440 160 L1440 400 L0 400 Z" fill="#4A3020" opacity="0.55"/>
-    <path d="M470 90 L500 115 L488 112 L478 120 L466 112 L452 118 L437 115 Z M1130 120 L1165 140 L1152 138 L1140 146 L1128 138 L1115 143 L1104 140 Z" fill="#F5EFE6" opacity="0.5"/>
-    <path d="M0 320 L140 230 L260 290 L420 190 L600 300 L760 220 L900 300 L1080 210 L1260 290 L1440 240 L1440 400 L0 400 Z" fill="#2D4A3E"/>
-    <path d="M0 370 L200 320 L420 360 L640 310 L880 365 L1100 325 L1300 360 L1440 335 L1440 400 L0 400 Z" fill="#FDFAF6"/>
+  <picture class="hero-photo">
+    <source type="image/webp" srcset="/img/host-1200.webp 1200w, /img/host-2400.webp 2400w" sizes="100vw" />
+    <img src="/img/host-1200.jpg" alt="Fjellbjørk i høstfarger foran et fjellvann og fjelltopper" fetchpriority="high" />
+  </picture>
+  <svg class="hero-edge" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 L200 10 L420 50 L640 0 L880 55 L1100 15 L1300 50 L1440 25 L1440 90 L0 90 Z" fill="#FDFAF6"/>
   </svg>
 </section>
 
